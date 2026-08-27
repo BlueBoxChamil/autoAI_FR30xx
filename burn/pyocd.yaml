@@ -1,0 +1,31 @@
+# pyOCD config for FR30xx flashing/debugging
+# Auto-loaded from project root; saves typing -t/-f/-M/-u
+#
+# === SWD clock reliability notes ===
+# DAPLink + FR30xx MINDP has timing-sensitive SWJ handshake:
+#   cold connect (just powered / firmware running): 1MHz often No ACK
+#   warm connect (after a successful connect): 1MHz stable, 29~40 kB/s
+# Default 1MHz; if No ACK on first try, pyocd_fr30xx.py auto-falls back to 100kHz
+
+# Custom target (registered in pyocd_fr30xx.py)
+target_override: fr30xx
+
+# SWD clock: 100kHz
+# 1MHz is intermittent (cold connect ~50% No ACK); 100kHz is 100% reliable
+# If you want to try 1MHz for speed, use: python pyocd_fr30xx.py load xxx.bin -f 1000000
+frequency: 100000
+
+# Connect mode: under-reset
+# Holds reset during SWD handshake so CPU is stopped -> cleaner handshake
+# Default halt mode lets CPU run -> more likely to fail at high speed
+connect_mode: under-reset
+
+# Skip identical pages (default true; flashing same firmware finishes in seconds)
+smart_flash: true
+
+# Erase mode: sector (chip erase / eraseAll doesn't work for this FLM; sector erase is fine)
+chip_erase: sector
+
+# Single probe: auto-selected, no -u needed
+# Multi probe: use -u <uid> on command line
+# Per-probe config via "probes:" section (only needed for multi-probe)
