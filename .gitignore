@@ -58,6 +58,29 @@
 /examples/turnkey/lvgl_watch/MDK-ARM/Listings/*
 /examples/turnkey/lvgl_watch/MDK-ARM/Objects/*
 /examples/turnkey/lvgl_watch/MDK-ARM/RTE/*
+
+# ===== CMake / VSCode build output =====
+/build/
+/build-*/
+compile_commands.json
+
+# ===== Python cache =====
+__pycache__/
+*.py[cod]
+
+# ===== Keil MDK build output =====
+*.uvguix.*
+*.dep
+*.map
+*.lst
+*.htm
+*.lnp
+*.iex
+JLinkLog.txt
+**/Objects/
+**/Listings/
+**/RTE/
+
 !img.hex
 !boot_load_burn.bin
 !controller_code_burn.bin
